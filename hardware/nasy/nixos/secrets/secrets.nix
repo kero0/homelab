@@ -17,6 +17,7 @@ let
     "mealie-env.age"
     "ntfy-env.age"
     "ntfy-default-pass.age"
+    "open-webui-env.age"
     "paperless-env.age"
     "pocket-id-env.age"
     "syncoid-key.age"
