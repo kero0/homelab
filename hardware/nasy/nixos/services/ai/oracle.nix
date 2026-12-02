@@ -39,11 +39,16 @@ in
           service = "oracle";
         };
         oracle-approvals-tools = approvals "tools";
+        oracle-approvals-net = approvals "net";
       };
-      middlewares.oracle-approvals.stripPrefix.prefixes = [ "/tools" ];
+      middlewares.oracle-approvals.stripPrefix.prefixes = [
+        "/tools"
+        "/net"
+      ];
       services = {
         oracle.loadBalancer.servers = [ { url = "http://oracle.localdomain:8012"; } ];
         oracle-tools.loadBalancer.servers = [ { url = "http://oracle.localdomain:8020"; } ];
+        oracle-net.loadBalancer.servers = [ { url = "http://oracle.localdomain:8021"; } ];
       };
     };
   };
