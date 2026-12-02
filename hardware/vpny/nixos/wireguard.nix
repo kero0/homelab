@@ -8,12 +8,22 @@ let
   s = import ../settings.nix;
   key = name: config.age.secrets.${name}.path;
   nordTable = 1000;
+  tailnet = "100.64.0.0/10";
 in
 {
   boot.kernel.sysctl."net.ipv4.ip_forward" = 1;
 
+  # for the tailnet: sidestore's ${s.clients.loopback}, and adguard on the
+  # clients' address (the tailnet's dns, with hass)
+  my.services.tailscale.advertiseRoutes = [
+    "${s.clients.loopback}/32"
+    "${builtins.head (lib.splitString "/" s.clients.address)}/32"
+  ];
+
   systemd = {
     network = {
+      # tailscaled's own rules, networkd would delete them
+      config.networkConfig.ManageForeignRoutingPolicyRules = false;
       netdevs = {
         "30-wg0" = {
           netdevConfig = {
@@ -94,6 +104,18 @@ in
               Table = nordTable;
               Priority = 200;
             }
+            # exit node traffic goes out nord too. tailnet peers stay on
+            # tailscale's table, for vpny's own replies and strict rpfilter
+            {
+              To = tailnet;
+              Table = 52;
+              Priority = 90;
+            }
+            {
+              From = tailnet;
+              Table = nordTable;
+              Priority = 200;
+            }
           ];
         };
 
@@ -170,6 +192,9 @@ in
           type filter hook forward priority filter; policy drop;
           ct state established,related accept
           iifname "wg0" oifname { "nord", "wg-home", "wg0" } accept
+          # the exit node: nord only. ipv6 isn't forwarded at all, nord has none
+          iifname "tailscale0" oifname "nord" accept
+          iifname "tailscale0" oifname "tailscale0" ct original ip daddr ${s.clients.loopback} accept
         }
         chain mangle-forward {
           type filter hook forward priority mangle;
@@ -178,17 +203,20 @@ in
         chain postrouting {
           type nat hook postrouting priority srcnat;
           ip saddr ${s.clients.subnet} oifname { "nord", "wg-home" } masquerade
+          ip saddr ${tailnet} oifname "nord" masquerade
         }
         # sidestore: what localdevvpn/em_proxy do on the phone. a connection to
         # ${s.clients.loopback} goes back to the phone that made it, from ${s.clients.loopback},
         # so the phone reaches its own lockdownd while the vpn is up
         chain loopback {
           type nat hook prerouting priority dstnat;
-          iifname "wg0" ip daddr ${s.clients.loopback} dnat ip to ip saddr
+          iifname { "wg0", "tailscale0" } ip daddr ${s.clients.loopback} dnat ip to ip saddr
         }
+        # before tailscaled's own masquerade, which would take the
+        # tailscale0 ones otherwise
         chain loopback-snat {
-          type nat hook postrouting priority srcnat;
-          oifname "wg0" ct original ip daddr ${s.clients.loopback} snat ip to ${s.clients.loopback}
+          type nat hook postrouting priority srcnat - 10;
+          oifname { "wg0", "tailscale0" } ct original ip daddr ${s.clients.loopback} snat ip to ${s.clients.loopback}
         }
       '';
     };
