@@ -181,7 +181,7 @@ in
     nftables.enable = true;
     firewall = {
       enable = true;
-      checkReversePath = "strict";
+      checkReversePath = lib.mkForce "strict";
       allowedUDPPorts = [ s.clients.port ] ++ lib.optional (s.home.endpoint == null) s.home.port;
     };
 
@@ -192,8 +192,9 @@ in
           type filter hook forward priority filter; policy drop;
           ct state established,related accept
           iifname "wg0" oifname { "nord", "wg-home", "wg0" } accept
-          # the exit node: nord only. ipv6 isn't forwarded at all, nord has none
+          # the exit node: nord only. nord has no ipv6, so that fails fast
           iifname "tailscale0" oifname "nord" accept
+          iifname "tailscale0" meta nfproto ipv6 reject
           iifname "tailscale0" oifname "tailscale0" ct original ip daddr ${s.clients.loopback} accept
         }
         chain mangle-forward {

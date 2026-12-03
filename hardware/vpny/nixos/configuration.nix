@@ -30,7 +30,10 @@
   };
   systemd.network.networks."10-uplink" = {
     matchConfig.Type = "ether";
-    networkConfig.DHCP = "ipv4";
+    networkConfig = {
+      DHCP = "ipv4";
+      IPv6AcceptRA = true;
+    };
   };
 
   services.fail2ban.enable = true;
