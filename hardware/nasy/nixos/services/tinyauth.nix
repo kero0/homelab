@@ -83,7 +83,7 @@ in
           "${configdir}/pocket-id/data:/app/data"
         ];
         environmentFiles = [
-          config.age.secrets.pocket-id-env.path
+          config.sops.secrets.pocket-id-env.path
         ];
         logDriver = "journald";
       };
@@ -106,7 +106,7 @@ in
           "${configdir}/lldap/data:/data"
         ];
         environmentFiles = [
-          config.age.secrets.lldap-env.path
+          config.sops.secrets.lldap-env.path
         ];
         # Raw LDAP admin UI; only pocket-id needs to reach it, over the
         # container network, never through Traefik or Pangolin.
@@ -151,7 +151,7 @@ in
           "127.0.0.1:3467:3000"
         ];
         environmentFiles = [
-          config.age.secrets.tinyauth-env.path
+          config.sops.secrets.tinyauth-env.path
         ];
         labels =
           mkTraefikLabels {

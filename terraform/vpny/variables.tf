@@ -72,21 +72,3 @@ variable "boot_volume_gb" {
   type        = number
   default     = 50
 }
-
-variable "wireguard_port" {
-  description = "UDP port clients connect to (hardware/vpny/settings.nix clients.port)."
-  type        = number
-  default     = 51820
-}
-
-variable "home_dials_in" {
-  description = "Open home_port too, for when the router connects to vpny (hardware/vpny/settings.nix home.endpoint = null)."
-  type        = bool
-  default     = false
-}
-
-variable "home_port" {
-  description = "UDP port wg-home listens on (hardware/vpny/settings.nix home.port)."
-  type        = number
-  default     = 51821
-}

@@ -12,7 +12,7 @@ in
     open-webui = {
       enable = true;
       port = 43124;
-      environmentFile = config.age.secrets.open-webui-env.path;
+      environmentFile = config.sops.secrets.open-webui-env.path;
       environment = {
         OLLAMA_API_BASE_URL = "http://127.0.0.1:${toString config.services.ollama.port}";
         OPENAI_API_BASE_URL = "http://oracle.localdomain:8012/v1";

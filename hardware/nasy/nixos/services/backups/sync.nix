@@ -1,8 +1,23 @@
-{ config, lib, ... }:
 {
-  age.secrets.syncoid-key = {
-    owner = config.users.users.syncoid.name;
-    group = config.users.groups.syncoid.name;
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+let
+  key = "/var/lib/syncoid/id_ed25519";
+in
+{
+  system.activationScripts.syncoid-key = {
+    deps = [ "users" ];
+    text = ''
+      if [ ! -s ${key} ]; then
+        install -d -m 0700 -o ${config.users.users.syncoid.name} -g ${config.users.groups.syncoid.name} ${dirOf key}
+        ${pkgs.openssh}/bin/ssh-keygen -q -t ed25519 -N "" -C "syncoid@nasy" -f ${key}
+        chown ${config.users.users.syncoid.name}:${config.users.groups.syncoid.name} ${key} ${key}.pub
+        echo "syncoid: made ${key}; put ${key}.pub in hardware/nasy/syncoid.pub (backy authorizes it)"
+      fi
+    '';
   };
   services.syncoid = {
     enable = true;
@@ -13,7 +28,7 @@
       "--sshport=9639"
       "--delete-target-snapshots"
     ];
-    sshKey = config.age.secrets.syncoid-key.path;
+    sshKey = key;
     interval = "*-*-* 3:15:00";
     commands =
       let

@@ -41,7 +41,7 @@
     }:
     let
       inherit (nixos.inputs)
-        agenix
+        sops-nix
         disko
         lanzaboote
         nixpkgs
@@ -62,7 +62,6 @@
             modules =
               mmodules {
                 inherit hostname myuser system;
-                # exclude = [ ".*/secrets.nix" ];
                 age = false;
               }
               ++ [
@@ -72,7 +71,15 @@
                 quadlet-nix.nixosModules.quadlet
                 lanzaboote.nixosModules.lanzaboote
 
-                agenix.nixosModules.default
+                sops-nix.nixosModules.sops
+                (
+                  { pkgs, ... }:
+                  {
+                    environment.systemPackages = [
+                      pkgs.sops
+                    ];
+                  }
+                )
 
                 {
                   _module.args = {
@@ -101,7 +108,6 @@
             modules =
               mmodules {
                 inherit hostname myuser system;
-                # exclude = [ ".*/secrets.nix" ];
                 age = false;
               }
               ++ [
@@ -137,7 +143,15 @@
                 age = false;
               }
               ++ [
-                agenix.nixosModules.default
+                sops-nix.nixosModules.sops
+                (
+                  { pkgs, ... }:
+                  {
+                    environment.systemPackages = [
+                      pkgs.sops
+                    ];
+                  }
+                )
                 {
                   home-manager.users.${myuser}.imports = umport {
                     ipath = ./hardware/vpny/home;

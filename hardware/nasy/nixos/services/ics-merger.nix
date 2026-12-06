@@ -27,7 +27,7 @@ let
   '';
 in
 {
-  age.secrets.ics-merger = {
+  sops.secrets.ics-merger = {
     inherit (genericServiceUser) group;
     owner = genericServiceUser.name;
     mode = "0400";
@@ -52,7 +52,7 @@ in
         volumes = [
           "${appdir}/config.yaml:/config/config.yaml"
           "${appdir}/data:/config/data"
-          "${config.age.secrets.ics-merger.path}:/config/secrets/providers.env:ro"
+          "${config.sops.secrets.ics-merger.path}:/config/secrets/providers.env:ro"
         ];
         labels = mkTraefikLabels {
           inherit subdomain;

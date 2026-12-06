@@ -5,7 +5,7 @@
   ...
 }:
 {
-  age.secrets.vpn-pass = {
+  sops.secrets.vpn-pass = {
     mode = "444";
   };
   virtualisation.quadlet.containers.vpn = {
@@ -33,7 +33,7 @@
         "VPN_TYPE" = "wireguard";
       };
       environmentFiles = [
-        config.age.secrets.vpn-pass.path
+        config.sops.secrets.vpn-pass.path
       ];
 
       labels = {

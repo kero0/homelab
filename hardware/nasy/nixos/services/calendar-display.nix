@@ -50,7 +50,7 @@ in
           LISTEN_PORT = toString httpPort;
         };
         serviceConfig = {
-          EnvironmentFile = config.age.secrets.calendar-display.path;
+          EnvironmentFile = config.sops.secrets.calendar-display.path;
           ExecStart = "${calendarDisplayServer}/bin/calendar-display-server";
           Restart = "on-failure";
           KillMode = "process";

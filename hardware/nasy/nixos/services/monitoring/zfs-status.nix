@@ -17,7 +17,7 @@
       Type = "oneshot";
       ExecStart = pkgs.writeShellScript "zfs-status-ntfy" ''
         username=zfs-status
-        password=$(< ${config.age.secrets.ntfy-default-pass.path})
+        password=$(< ${config.sops.secrets.ntfy-default-pass.path})
         url=${config.services.ntfy-sh.settings.base-url}/zfs-status
         if ! zpool status -x; then
            priority=max

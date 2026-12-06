@@ -8,4 +8,3 @@ tenancy_ocid = "ocid1.tenancy.oc1..CHANGE-ME"
 # availability_domain_index = 1
 # ocpus     = 2
 # memory_gb = 12
-# home_dials_in = true

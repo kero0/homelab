@@ -10,10 +10,6 @@
     services = {
       basic.enable = false;
       ssh.enable = true;
-      tailscale = {
-        enable = true;
-        exitNode = true;
-      };
     };
 
     user = {

@@ -64,29 +64,6 @@ resource "oci_core_security_list" "vpn" {
     }
   }
 
-  ingress_security_rules {
-    description = "WireGuard clients"
-    source      = "0.0.0.0/0"
-    protocol    = "17" # UDP
-    udp_options {
-      min = var.wireguard_port
-      max = var.wireguard_port
-    }
-  }
-
-  dynamic "ingress_security_rules" {
-    for_each = var.home_dials_in ? [1] : []
-    content {
-      description = "WireGuard from home"
-      source      = "0.0.0.0/0"
-      protocol    = "17"
-      udp_options {
-        min = var.home_port
-        max = var.home_port
-      }
-    }
-  }
-
   # path mtu discovery
   ingress_security_rules {
     description = "Path MTU discovery"

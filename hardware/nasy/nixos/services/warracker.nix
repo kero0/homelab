@@ -81,7 +81,7 @@ in
               PYTHONUNBUFFERED = "1";
             };
           environmentFiles = [
-            config.age.secrets.warracker-env.path
+            config.sops.secrets.warracker-env.path
           ];
           volumes = [
             "${sharesdir}/Warracker/:/data/uploads"

@@ -67,12 +67,8 @@ run "a1_defaults" {
     error_message = "compartment should default to the tenancy"
   }
   assert {
-    condition     = length([for r in oci_core_security_list.vpn.ingress_security_rules : r if r.protocol == "17"]) == 1
-    error_message = "only the client WireGuard port should be open by default"
-  }
-  assert {
-    condition     = one([for r in oci_core_security_list.vpn.ingress_security_rules : r if r.protocol == "17"]).udp_options[0].min == 51820
-    error_message = "client WireGuard port should be 51820"
+    condition     = length([for r in oci_core_security_list.vpn.ingress_security_rules : r if r.protocol == "17"]) == 0
+    error_message = "no udp should be open, tailscale and nord dial out"
   }
   assert {
     condition     = length([for r in oci_core_security_list.vpn.ingress_security_rules : r if r.protocol == "1" && try(r.icmp_options[0].type, -1) == 3]) == 1
@@ -88,15 +84,10 @@ run "a1_defaults" {
   }
 }
 
-run "home_dials_in_opens_second_port" {
+run "availability_domain_index" {
   command = plan
   variables {
-    home_dials_in             = true
     availability_domain_index = 2
-  }
-  assert {
-    condition     = contains([for r in oci_core_security_list.vpn.ingress_security_rules : r.udp_options[0].min if r.protocol == "17"], 51821)
-    error_message = "home port 51821 should be open when home dials in"
   }
   assert {
     condition     = oci_core_instance.vpn.availability_domain == "xyz:US-ASHBURN-AD-3"

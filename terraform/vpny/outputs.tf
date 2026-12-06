@@ -16,7 +16,3 @@ output "nixos_anywhere" {
   description = "Run from the repo root; see hardware/vpny/README.md for preparing ./vpny-extra-files."
   value       = "nix run github:nix-community/nixos-anywhere -- --flake .#vpny --target-host ubuntu@${oci_core_instance.vpn.public_ip} --build-on remote --extra-files ./vpny-extra-files"
 }
-
-output "client_endpoint" {
-  value = "${oci_core_instance.vpn.public_ip}:${var.wireguard_port}"
-}

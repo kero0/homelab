@@ -25,7 +25,7 @@
   services.traefik = {
     enable = true;
     environmentFiles = [
-      config.age.secrets.dns-pass.path
+      config.sops.secrets.dns-pass.path
     ];
     dynamicConfigOptions = {
       http = {

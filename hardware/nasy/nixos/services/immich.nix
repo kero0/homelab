@@ -114,7 +114,7 @@ in
   #         };
   #         volumes = [
   #           "${sharesdir}/Immich:/usr/src/app/upload:rw"
-  #           "${config.age.secrets.immich-config.path}:/config.yaml:ro"
+  #           "${config.sops.secrets.immich-config.path}:/config.yaml:ro"
   #           "/etc/localtime:/etc/localtime:ro"
   #         ];
   #         healthCmd = "curl -L 'localhost:2283/api/server/ping' -H 'Accept: application/json'";
@@ -199,7 +199,7 @@ in
   #     #       };
   #     #       volumes = [
   #     #         "${sharesdir}/immich:/usr/src/app/upload:rw"
-  #     #         "${config.age.secrets.immich-test-config.path}:/config.yaml:ro"
+  #     #         "${config.sops.secrets.immich-test-config.path}:/config.yaml:ro"
   #     #         "/etc/localtime:/etc/localtime:ro"
   #     #       ];
   #     #       healthCmd = "curl -L 'localhost:2283/api/server/ping' -H 'Accept: application/json'";

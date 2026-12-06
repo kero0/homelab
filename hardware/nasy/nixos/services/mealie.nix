@@ -1,6 +1,7 @@
 {
   config,
   mainaddr,
+  pkgs,
   ...
 }:
 let
@@ -13,7 +14,7 @@ in
     port = httpPort;
     listenAddress = "127.0.0.1";
     database.createLocally = true;
-    credentialsFile = config.age.secrets.mealie-env.path;
+    credentialsFile = config.sops.secrets.mealie-env.path;
     settings = {
       BASE_URL = "https://${subdomain}.${mainaddr}";
       TZ = config.time.timeZone;
@@ -28,6 +29,8 @@ in
       OIDC_PROVIDER_NAME = "PocketID Auth";
     };
   };
+
+  services.postgresql.package = pkgs.postgresql_17;
 
   services.traefik.dynamicConfigOptions.http = {
     routers.${subdomain} = {

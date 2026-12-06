@@ -1,17 +1,15 @@
-let
-  inherit (builtins) attrNames listToAttrs map replaceStrings;
-  names = map (replaceStrings [ ".age" ] [ "" ]) (attrNames (import ./secrets.nix));
-in
 {
-  age.secrets = listToAttrs (
-    map (n: {
-      name = n;
-      value = {
-        file = ./${n}.age;
-        owner = "root";
-        group = "systemd-network";
-        mode = "0440";
-      };
-    }) names
-  );
+  sops = {
+    defaultSopsFile = ./secrets.yaml;
+    age = {
+      keyFile = "/var/lib/sops-nix/key.txt";
+      sshKeyPaths = [ ];
+    };
+    gnupg.sshKeyPaths = [ ];
+    secrets.nord = {
+      owner = "root";
+      group = "systemd-network";
+      mode = "0440";
+    };
+  };
 }

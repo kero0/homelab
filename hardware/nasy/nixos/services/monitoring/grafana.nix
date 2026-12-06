@@ -53,7 +53,7 @@ in
         ntfyUrl = config.services.ntfy-sh.settings.base-url + "/grafana-to-ntfy";
         port = 6113;
         bauthUser = "grafana";
-        bauthPass = config.age.secrets.ntfy-default-pass.path;
+        bauthPass = config.sops.secrets.ntfy-default-pass.path;
         ntfyBAuthUser = bauthUser;
         ntfyBAuthPass = bauthPass;
         markdown = true;

@@ -24,7 +24,7 @@ in
   #   "force group" = genericServiceUser.group;
   # };
   # my.backup-shares = [ "Paperless" ];
-  # age.secrets.paperless-env = {
+  # sops.secrets.paperless-env = {
   #   owner = config.users.users.serviceuser.name;
   # };
   # virtualisation.quadlet = {
@@ -89,7 +89,7 @@ in
   #           PAPERLESS_DISABLE_REGULAR_LOGIN = "true";
   #         };
   #         environmentFiles = [
-  #           config.age.secrets.paperless-env.path
+  #           config.sops.secrets.paperless-env.path
   #         ];
   #         volumes = [
   #           "${sharesdir}/Paperless/data:/usr/src/paperless/data"
