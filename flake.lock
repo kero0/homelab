@@ -419,11 +419,11 @@
         "sops-nix": "sops-nix"
       },
       "locked": {
-        "lastModified": 1796579951,
-        "narHash": "sha256-frODAcgJpo03mYfVYLtKYG1RTA/3z091hb6vSWLfJcY=",
+        "lastModified": 1796581762,
+        "narHash": "sha256-Llk/ukJDjQtiFHHhynQG99TlpDUiqDVlY3LSK97AUhw=",
         "owner": "kero0",
         "repo": "nixos",
-        "rev": "83eb047a410fa1a5255464686d362561bef30758",
+        "rev": "2fcd2288b05d7d8b767de957ad052c12df803378",
         "type": "github"
       },
       "original": {
